@@ -26,6 +26,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import androidx.compose.material3.Button
+import androidx.compose.foundation.layout.systemBarsPadding
 
 fun formatDistance(metres: Double): String {
     return String.format(Locale.ROOT, "%.2f km", metres / 1000)
