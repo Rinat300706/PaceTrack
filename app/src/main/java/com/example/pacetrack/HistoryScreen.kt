@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -26,7 +24,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import androidx.compose.material3.Button
-import androidx.compose.foundation.layout.systemBarsPadding
 
 fun formatDistance(metres: Double): String {
     return String.format(Locale.ROOT, "%.2f km", metres / 1000)
@@ -115,62 +112,57 @@ fun EmptyHistoryMessage() {
 fun HistoryScreen(viewModel: WorkoutViewModel = viewModel()) {
     val workouts by viewModel.allWorkouts.collectAsState(initial = emptyList())
 
-    Surface(
-        modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Text(
-                text = "Activity History",
-                fontWeight = FontWeight.Bold,
-                fontSize = 26.sp
-            )
+        Text(
+            text = "Activity History",
+            fontWeight = FontWeight.Bold,
+            fontSize = 26.sp
+        )
 
-            Text("Review your previous walks and runs")
+        Text("Review your previous walks and runs")
 
-
-            // temporary - remove once the dashboard saves real workouts
-            Button(onClick = {
-                viewModel.saveWorkout(
-                    WorkoutSession(
-                        activityType = if (workouts.size % 2 == 0) "Walk" else "Run",
-                        startTime = System.currentTimeMillis(),
-                        durationMillis = 1_800_000,
-                        distanceMetres = 5000.0,
-                        averagePaceSecondsPerKm = 360
-                    )
+        // temporary - remove once the dashboard saves real workouts
+        Button(onClick = {
+            viewModel.saveWorkout(
+                WorkoutSession(
+                    activityType = if (workouts.size % 2 == 0) "Walk" else "Run",
+                    startTime = System.currentTimeMillis(),
+                    durationMillis = 1_800_000,
+                    distanceMetres = 5000.0,
+                    averagePaceSecondsPerKm = 360
                 )
-            }) {
-                Text("Add test workout")
-            }
-            val filter_options = listOf("All", "Walk", "Run")
-            val selected_filter = remember { mutableIntStateOf(0) }
+            )
+        }) {
+            Text("Add test workout")
+        }
 
-            RadioButtonGroup(filter_options, selected_filter.intValue) {
-                selected_filter.intValue = it
-            }
+        val filter_options = listOf("All", "Walk", "Run")
+        val selected_filter = remember { mutableIntStateOf(0) }
 
-            val shown_workouts =
-                if (selected_filter.intValue == 0) workouts
-                else workouts.filter { it.activityType == filter_options[selected_filter.intValue] }
+        RadioButtonGroup(filter_options, selected_filter.intValue) {
+            selected_filter.intValue = it
+        }
 
-            if (shown_workouts.isEmpty()) {
-                EmptyHistoryMessage()
-            } else {
-                for (workout in shown_workouts) {
-                    HistoryCard(
-                        title = "${workout.activityType} - ${formatDate(workout.startTime)}",
-                        distance = formatDistance(workout.distanceMetres),
-                        time = formatElapsedTime(workout.durationMillis),
-                        pace = formatPace(workout.averagePaceSecondsPerKm)
-                    )
-                }
+        val shown_workouts =
+            if (selected_filter.intValue == 0) workouts
+            else workouts.filter { it.activityType == filter_options[selected_filter.intValue] }
+
+        if (shown_workouts.isEmpty()) {
+            EmptyHistoryMessage()
+        } else {
+            for (workout in shown_workouts) {
+                HistoryCard(
+                    title = "${workout.activityType} - ${formatDate(workout.startTime)}",
+                    distance = formatDistance(workout.distanceMetres),
+                    time = formatElapsedTime(workout.durationMillis),
+                    pace = formatPace(workout.averagePaceSecondsPerKm)
+                )
             }
         }
     }
