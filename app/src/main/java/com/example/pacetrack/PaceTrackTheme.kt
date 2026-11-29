@@ -1,9 +1,10 @@
-
 package com.example.pacetrack
 
 import android.content.Context
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.darkColorScheme
@@ -117,7 +118,10 @@ fun PaceTrackTheme(
                 color = MaterialTheme.colorScheme.background,
                 contentColor = MaterialTheme.colorScheme.onBackground
             ) {
-                content()
+                // Keep content clear of the status and navigation bars.
+                Box(modifier = Modifier.systemBarsPadding()) {
+                    content()
+                }
             }
         }
     }
