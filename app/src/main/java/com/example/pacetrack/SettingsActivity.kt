@@ -1,4 +1,3 @@
-
 package com.example.pacetrack
 
 import android.os.Bundle
@@ -50,6 +49,10 @@ class SettingsActivity : ComponentActivity() {
                 mutableStateOf(
                     preferences.getString("language_code", "en") ?: "en"
                 )
+            }
+
+            val largeText = remember {
+                mutableStateOf(preferences.getBoolean("large_text", false))
             }
 
             // Decide which colour scheme to use.
@@ -152,7 +155,28 @@ class SettingsActivity : ComponentActivity() {
 
 
                     // Accessibility settings.
-                    Text(stringResource(R.string.settings_accessibility))
+                    Text(
+                        text = stringResource(R.string.settings_accessibility),
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(stringResource(R.string.accessibility_large_text))
+
+                        Switch(
+                            checked = largeText.value,
+                            onCheckedChange = {
+                                largeText.value = it
+                                preferences.edit()
+                                    .putBoolean("large_text", it)
+                                    .apply()
+                            }
+                        )
+                    }
 
                     // App information.
                     Text(stringResource(R.string.settings_about))
