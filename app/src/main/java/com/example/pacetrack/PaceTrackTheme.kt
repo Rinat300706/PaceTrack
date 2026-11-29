@@ -9,6 +9,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,7 +18,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.unit.Density
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 
@@ -49,6 +52,7 @@ private val DarkColors = darkColorScheme(
 @Composable
 fun PaceTrackTheme(
     darkTheme: Boolean? = null,
+    largeText: Boolean? = null,
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
@@ -68,6 +72,10 @@ fun PaceTrackTheme(
         )
     }
 
+    var savedLargeText by remember {
+        mutableStateOf(preferences.getBoolean("large_text", false))
+    }
+
     // Refresh the preference when returning to this screen.
     DisposableEffect(lifecycleOwner, preferences) {
 
@@ -76,6 +84,7 @@ fun PaceTrackTheme(
                 appearanceMode =
                     preferences.getString("appearance_mode", "System")
                         ?: "System"
+                savedLargeText = preferences.getBoolean("large_text", false)
             }
         }
 
@@ -93,15 +102,23 @@ fun PaceTrackTheme(
         else -> isSystemInDarkTheme()
     }
 
-    MaterialTheme(
-        colorScheme = if (useDarkTheme) DarkColors else LightColors
+    // Scale all text up when larger text is on.
+    val density = LocalDensity.current
+    val textScale = if (largeText ?: savedLargeText) 1.3f else 1f
+
+    CompositionLocalProvider(
+        LocalDensity provides Density(density.density, density.fontScale * textScale)
     ) {
-        Surface(
-            modifier = Modifier.fillMaxSize(),
-            color = MaterialTheme.colorScheme.background,
-            contentColor = MaterialTheme.colorScheme.onBackground
+        MaterialTheme(
+            colorScheme = if (useDarkTheme) DarkColors else LightColors
         ) {
-            content()
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = MaterialTheme.colorScheme.background,
+                contentColor = MaterialTheme.colorScheme.onBackground
+            ) {
+                content()
+            }
         }
     }
 }

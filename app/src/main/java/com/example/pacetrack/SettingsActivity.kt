@@ -62,7 +62,7 @@ class SettingsActivity : ComponentActivity() {
                 else -> isSystemInDarkTheme()
             }
 
-            PaceTrackTheme(darkTheme = useDarkTheme) {
+            PaceTrackTheme(darkTheme = useDarkTheme, largeText = largeText.value) {
 
                 Column(
 
