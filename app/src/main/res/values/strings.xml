@@ -8,6 +8,7 @@
     <string name="settings_appearance">Appearance</string>
     <string name="settings_language">Language</string>
     <string name="settings_accessibility">Accessibility</string>
+    <string name="accessibility_large_text">Larger text</string>
     <string name="settings_about">About PaceTrack</string>
     <string name="settings_back_home">Back to Home</string>
 

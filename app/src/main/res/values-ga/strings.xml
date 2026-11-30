@@ -8,6 +8,7 @@
     <string name="settings_appearance">Cuma</string>
     <string name="settings_language">Teanga</string>
     <string name="settings_accessibility">Inrochtaineacht</string>
+    <string name="accessibility_large_text">Téacs níos mó</string>
     <string name="settings_about">Maidir le PaceTrack</string>
     <string name="settings_back_home">Ar ais go dtí an Baile</string>
 
