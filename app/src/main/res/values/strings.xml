@@ -80,4 +80,8 @@
     <string name="workout_saved_message">Workout completed! Your activity has been saved to History.</string>
     <string name="workout_new">New Workout</string>
 
+    <string name="history_delete">Delete</string>
+    <string name="history_delete_confirm">Delete this workout?</string>
+    <string name="history_cancel">Cancel</string>
+
 </resources>

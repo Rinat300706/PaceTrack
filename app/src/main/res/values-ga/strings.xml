@@ -79,4 +79,7 @@
     <string name="workout_saved_message">Críochnaíodh an seisiún! Sábháladh do ghníomhaíocht sa Stair.</string>
     <string name="workout_new">Seisiún Nua</string>
 
+    <string name="history_delete">Scrios</string>
+    <string name="history_delete_confirm">An scriosfar an seisiún seo?</string>
+    <string name="history_cancel">Cealaigh</string>
 </resources>
