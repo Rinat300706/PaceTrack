@@ -26,6 +26,9 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.mutableStateOf
 
 
 fun formatDistance(metres: Double): String {
@@ -61,7 +64,8 @@ fun HistoryCard(
     title: String,
     distance: String,
     time: String,
-    pace: String
+    pace: String,
+    onDelete: () -> Unit
 ) {
     Card(
         modifier = Modifier.fillMaxWidth()
@@ -98,6 +102,16 @@ fun HistoryCard(
                 )
 
             }
+
+            // Delete button at the bottom right of the card.
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End
+            ) {
+                TextButton(onClick = onDelete) {
+                    Text(stringResource(R.string.history_delete))
+                }
+            }
         }
     }
 }
@@ -129,6 +143,30 @@ fun EmptyHistoryMessage() {
 @Composable
 fun HistoryScreen(viewModel: WorkoutViewModel = viewModel()) {
     val workouts by viewModel.allWorkouts.collectAsState(initial = emptyList())
+
+    // The workout waiting for the user to confirm deleting it.
+    val workoutToDelete = remember { mutableStateOf<WorkoutSession?>(null) }
+
+    // Ask before deleting so a mis-tap does not remove a workout.
+    workoutToDelete.value?.let { workout ->
+        AlertDialog(
+            onDismissRequest = { workoutToDelete.value = null },
+            text = { Text(stringResource(R.string.history_delete_confirm)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    viewModel.deleteWorkout(workout)
+                    workoutToDelete.value = null
+                }) {
+                    Text(stringResource(R.string.history_delete))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { workoutToDelete.value = null }) {
+                    Text(stringResource(R.string.history_cancel))
+                }
+            }
+        )
+    }
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -186,11 +224,12 @@ fun HistoryScreen(viewModel: WorkoutViewModel = viewModel()) {
                         title = "$activityLabel - ${formatDate(workout.startTime)}",
                         distance = formatDistance(workout.distanceMetres),
                         time = formatElapsedTime(workout.durationMillis),
-                        pace = formatPace(workout.averagePaceSecondsPerKm)
+                        pace = formatPace(workout.averagePaceSecondsPerKm),
+                        onDelete = { workoutToDelete.value = workout }
                     )
                 }
 
             }
-            }
         }
     }
+}
