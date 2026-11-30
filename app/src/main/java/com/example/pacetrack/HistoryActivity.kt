@@ -40,7 +40,8 @@ class HistoryActivity : ComponentActivity() {
                 R.anim.slide_out_down
             )
         }
-
+        // Activity type sent from the workout summary, or null if opened from Home.
+        val activityType = intent.getStringExtra("activity_type")
         setContent {
 
             PaceTrackTheme {
@@ -56,7 +57,7 @@ class HistoryActivity : ComponentActivity() {
                     Box(
                         modifier = Modifier.weight(1f)
                     ) {
-                        HistoryScreen()
+                        HistoryScreen(activityType = activityType)
                     }
 
                     OutlinedButton(
