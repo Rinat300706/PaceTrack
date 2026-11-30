@@ -992,6 +992,19 @@ fun DashboardScreen() {
                     }
                     OutlinedButton(
                         onClick = {
+                            val intent = Intent(context, HistoryActivity::class.java)
+                            intent.putExtra(
+                                "activity_type",
+                                activity_options[selected_activity.value]
+                            )
+                            context.startActivity(intent)
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(stringResource(R.string.home_view_history))
+                    }
+                    OutlinedButton(
+                        onClick = {
                             workoutStage.intValue = 0
                         },
                         modifier = Modifier.fillMaxWidth()
