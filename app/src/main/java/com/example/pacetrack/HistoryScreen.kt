@@ -141,7 +141,10 @@ fun EmptyHistoryMessage() {
 
 
 @Composable
-fun HistoryScreen(viewModel: WorkoutViewModel = viewModel()) {
+fun HistoryScreen(
+    activityType: String? = null,
+    viewModel: WorkoutViewModel = viewModel()
+) {
     val workouts by viewModel.allWorkouts.collectAsState(initial = emptyList())
 
     // The workout waiting for the user to confirm deleting it.
@@ -188,7 +191,9 @@ fun HistoryScreen(viewModel: WorkoutViewModel = viewModel()) {
             Text(stringResource(R.string.history_subtitle))
 
             val filter_options = listOf("All", "Walk", "Run")
-            val selected_filter = remember { mutableIntStateOf(0) }
+            val selected_filter = remember {
+                mutableIntStateOf(filter_options.indexOf(activityType).coerceAtLeast(0))
+            }
 
 
             RadioButtonGroup(
